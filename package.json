@@ -1,0 +1,28 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "L' Aplication de Chat demandé par le formateur",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm -w api run test && npm -w web run test",
+    "dev": "npm -w api run dev & npm -w web run dev",
+    "build": "npm -w api run build && npm -w web run build",
+    "lint": "npm -w api run lint && npm -w web run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahauthor/Chat.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tahauthor/Chat/issues"
+  },
+  "homepage": "https://github.com/tahauthor/Chat#readme",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "family": "app-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/appApiTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "<ECR_REPO_URI>:<TAG>",
+      "portMappings": [{ "containerPort": 4000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "APP_ENV", "value": "production" },
+        { "name": "APP_ORIGIN", "value": "https://your-web-origin.example" },
+        { "name": "API_ORIGIN", "value": "https://your-api-origin.example" }
+      ],
+      "secrets": [
+        { "name": "DATABASE_URL", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/DATABASE_URL" },
+        { "name": "SESSION_SECRET", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/SESSION_SECRET" },
+        { "name": "STRIPE_SECRET_KEY", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/STRIPE_SECRET_KEY" },
+        { "name": "STRIPE_WEBHOOK_SECRET", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/STRIPE_WEBHOOK_SECRET" },
+        { "name": "CLOUDINARY_CLOUD_NAME", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/CLOUDINARY_CLOUD_NAME" },
+        { "name": "CLOUDINARY_API_KEY", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/CLOUDINARY_API_KEY" },
+        { "name": "CLOUDINARY_API_SECRET", "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/app/CLOUDINARY_API_SECRET" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/app-api",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}
+
